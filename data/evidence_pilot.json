@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "label_status": "provisional",
+  "examples": [
+    {
+      "id": "01",
+      "title": "Đơn vị bảo trì máy in",
+      "question": "Đơn vị nào bảo trì máy in có mã M17?",
+      "candidate": "Trung tâm Sao Bắc.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "M17 thuộc dòng máy in Lam-200.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Trung tâm Sao Bắc nhận bảo trì dòng Lam-200.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Máy in M17 thuộc dòng Lam-200."
+        },
+        {
+          "id": "E2",
+          "text": "Trung tâm Sao Bắc nhận bảo trì dòng máy in Lam-200."
+        },
+        {
+          "id": "E3",
+          "text": "Máy in M17 được đặt ở phòng hành chính tầng hai."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Nơi sinh của đạo diễn",
+      "question": "Đạo diễn của phim Mùa Nước Sáng sinh ở đâu?",
+      "candidate": "Hải Phố.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Lê Thanh đạo diễn phim Mùa Nước Sáng.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Lê Thanh sinh ở Hải Phố.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Lê Thanh đạo diễn phim Mùa Nước Sáng."
+        },
+        {
+          "id": "E2",
+          "text": "Lê Thanh sinh ở Hải Phố."
+        },
+        {
+          "id": "E3",
+          "text": "Phim Mùa Nước Sáng được trình chiếu lần đầu ở Nam Uyển."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Thời hạn hỗ trợ",
+      "question": "Gói của tài khoản K08 được hỗ trợ trong bao nhiêu ngày kể từ lúc kích hoạt?",
+      "candidate": "30 ngày.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Tài khoản K08 dùng gói Mây.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Gói Mây được hỗ trợ 30 ngày kể từ lúc kích hoạt.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Tài khoản K08 đang dùng gói Mây."
+        },
+        {
+          "id": "E2",
+          "text": "Gói Mây có thời hạn hỗ trợ 30 ngày kể từ lúc kích hoạt."
+        },
+        {
+          "id": "E3",
+          "text": "Tài khoản K08 đã đặt email nhận thông báo."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Điểm nhận kiện hàng",
+      "question": "Người nhận cần đến điểm nào để lấy kiện D42?",
+      "candidate": "Quầy Sao Mai.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Kiện D42 có mã nhận TT8.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Mã TT8 được cấp cho Quầy Sao Mai.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Kiện D42 có mã nhận TT8."
+        },
+        {
+          "id": "E2",
+          "text": "Mã TT8 được cấp cho Quầy Sao Mai."
+        },
+        {
+          "id": "E3",
+          "text": "Quầy Sao Mai mở cửa từ 8 giờ đến 17 giờ."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "So sánh giờ khởi hành",
+      "question": "Vào thứ Hai, chuyến Sen hay chuyến Trúc rời bến sớm hơn?",
+      "candidate": "Chuyến Sen.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Chuyến Sen rời bến lúc 07:20 vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Chuyến Trúc rời bến lúc 08:05 vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Chuyến Sen rời bến sớm hơn chuyến Trúc vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Thứ Hai, chuyến Sen rời bến lúc 07:20."
+        },
+        {
+          "id": "E2",
+          "text": "Thứ Hai, chuyến Trúc rời bến lúc 08:05."
+        },
+        {
+          "id": "E3",
+          "text": "Chủ nhật, chuyến Trúc rời bến lúc 08:05."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Phiên bản chính sách áp dụng",
+      "question": "Khi đơn X12 được đặt, phiên bản chính sách nào có hiệu lực?",
+      "candidate": "P2.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Đơn X12 được đặt ngày 12/07/2025.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Chính sách P2 có hiệu lực đối với đơn đặt ngày 12/07/2025.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Đơn X12 được đặt ngày 12/07/2025."
+        },
+        {
+          "id": "E2",
+          "text": "Chính sách P2 áp dụng cho đơn đặt từ ngày 01/07/2025 đến hết ngày 31/07/2025."
+        },
+        {
+          "id": "E3",
+          "text": "Chính sách P3 áp dụng cho đơn đặt từ ngày 01/08/2025 đến hết ngày 31/08/2025."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Kiểm hai điều kiện đổi hàng",
+      "question": "Theo quy tắc được cung cấp, đơn M31 có đủ điều kiện đổi do shop giao sai màu không?",
+      "candidate": "Có.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Quy tắc áp dụng cho M31 yêu cầu shop xác nhận giao sai màu và khách báo trong vòng 3 ngày kể từ lúc nhận.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Shop đã xác nhận giao sai màu cho đơn M31.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Khách báo về M31 trong vòng 3 ngày kể từ lúc nhận.",
+          "expected_evidence_ids": [
+            "E3"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Quy tắc áp dụng cho M31 cho phép đổi khi shop xác nhận giao sai màu và khách báo trong vòng 3 ngày kể từ lúc nhận."
+        },
+        {
+          "id": "E2",
+          "text": "Shop đã xác nhận giao sai màu cho đơn M31."
+        },
+        {
+          "id": "E3",
+          "text": "Khách báo về đơn M31 sau 2 ngày kể từ lúc nhận."
+        },
+        {
+          "id": "E4",
+          "text": "Đơn M31 có hai sản phẩm."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S3"
+          ]
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Người phụ trách tuyến kho",
+      "question": "Ai phụ trách tuyến phục vụ kho đang giữ thiết bị S19?",
+      "candidate": "Minh Thu.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Thiết bị S19 đang được giữ tại kho Bến Gió.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Tuyến R6 phục vụ kho Bến Gió.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Minh Thu phụ trách tuyến R6.",
+          "expected_evidence_ids": [
+            "E3"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Thiết bị S19 đang được giữ tại kho Bến Gió."
+        },
+        {
+          "id": "E2",
+          "text": "Kho Bến Gió thuộc phạm vi phục vụ của tuyến R6."
+        },
+        {
+          "id": "E3",
+          "text": "Minh Thu phụ trách tuyến R6."
+        },
+        {
+          "id": "E4",
+          "text": "Kho Bến Gió có hai cổng xuất hàng."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Khoảng cách giữa hai lần ghi nhận",
+      "question": "Bao nhiêu phút trôi qua từ lúc ticket T8 mở đến lúc được ghi nhận lần đầu?",
+      "candidate": "25 phút.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Ticket T8 được mở lúc 09:10 ngày 15/04/2025.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Ticket T8 được ghi nhận lần đầu lúc 09:35 ngày 15/04/2025.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Từ lúc ticket T8 mở đến lần ghi nhận đầu tiên đã trôi qua 25 phút.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Ticket T8 được mở lúc 09:10 ngày 15/04/2025."
+        },
+        {
+          "id": "E2",
+          "text": "Ticket T8 được ghi nhận lần đầu lúc 09:35 cùng ngày."
+        },
+        {
+          "id": "E3",
+          "text": "Ticket U8 được ghi nhận lần đầu lúc 09:35 cùng ngày."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Nhóm nhận báo cáo sự cố",
+      "question": "Nhóm nào nhận báo cáo sự cố từ trạm cảm biến V4?",
+      "candidate": "Nhóm Giám sát.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Trạm V4 thuộc cụm Đồi Lam.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Nhóm Giám sát được chỉ định nhận báo cáo sự cố của cụm Đồi Lam.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Trạm cảm biến V4 thuộc cụm Đồi Lam."
+        },
+        {
+          "id": "E2",
+          "text": "Nhóm Giám sát được chỉ định nhận báo cáo sự cố của cụm Đồi Lam."
+        },
+        {
+          "id": "E3",
+          "text": "Nhóm Giám sát từng đến cụm Đồi Lam để kiểm kê thiết bị."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": []
+        }
+      ]
+    }
+  ]
+}

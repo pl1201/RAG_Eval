@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+web/node_modules/
+web/dist/
+/data/raw/
+/data/hotpot_dev_*.jsonl
+/data/vimqa_*.jsonl
+/results/*.txt
+/results/*/*
+!/results/*/summary.md
+!/results/evidence_pilot/report.json

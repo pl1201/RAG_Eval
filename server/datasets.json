@@ -1,0 +1,260 @@
+{
+  "criteria": [
+    {
+      "key": "multihop",
+      "label": "Multi-hop"
+    },
+    {
+      "key": "evidence",
+      "label": "Nhãn bằng chứng"
+    },
+    {
+      "key": "corpus",
+      "label": "Kho để truy hồi"
+    },
+    {
+      "key": "unanswerable",
+      "label": "Câu không có đáp án"
+    },
+    {
+      "key": "vi",
+      "label": "Tiếng Việt"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "hotpotqa",
+      "name": "HotpotQA (distractor)",
+      "lang": "en",
+      "tier": 0,
+      "role": "Đang dùng làm đối chiếu tiếng Anh",
+      "size": "50 câu lấy mẫu (nguồn: 7.405 câu dev)",
+      "fit": {
+        "multihop": "yes",
+        "evidence": "yes",
+        "corpus": "yes",
+        "unanswerable": "no",
+        "vi": "no"
+      },
+      "why": "Chuẩn của multi-hop QA có supporting facts mức câu. Dùng làm mốc để biết điểm giảm bao nhiêu khi sang tiếng Việt.",
+      "caveats": [
+        "Tiếng Anh: mô hình có thể đã thấy dữ liệu này khi huấn luyện (nhiễm bẩn)."
+      ],
+      "links": [
+        [
+          "Hugging Face",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa"
+        ]
+      ],
+      "files": [
+        "data/hotpot_dev_*.jsonl"
+      ],
+      "access": "Tải tự do"
+    },
+    {
+      "id": "vimqa",
+      "name": "VIMQA",
+      "lang": "vi",
+      "tier": 1,
+      "role": "Benchmark chính tiếng Việt",
+      "size": "~10.047 câu (8.041 train / 1.003 dev / 1.003 test)",
+      "fit": {
+        "multihop": "yes",
+        "evidence": "yes",
+        "corpus": "yes",
+        "unanswerable": "unknown",
+        "vi": "yes"
+      },
+      "why": "Định dạng HotpotQA, Wikipedia tiếng Việt, có supporting facts, 10 đoạn mỗi câu. Đã nối vào hệ thống (scripts/prepare_vimqa.py, configs/vimqa.yaml).",
+      "caveats": [
+        "Giấy phép CC BY-NC-SA 4.0: PHI THƯƠNG MẠI. Dùng để nghiên cứu/đánh giá được; không dùng cho sản phẩm thương mại, và sản phẩm phái sinh phải chia sẻ tương tự.",
+        "Mọi câu đều gắn nhãn \"bridge\" trong dữ liệu gốc; dự án phân loại lại thành \"yes/no\" (đáp án \"đúng\"/\"không\") và \"span\"."
+      ],
+      "links": [
+        [
+          "Hugging Face",
+          "https://huggingface.co/datasets/nguyenlab/vimqa"
+        ],
+        [
+          "Bài báo (LREC 2022)",
+          "https://aclanthology.org/2022.lrec-1.700"
+        ],
+        [
+          "GitHub",
+          "https://github.com/vimqa/vimqa"
+        ]
+      ],
+      "files": [
+        "data/vimqa*.jsonl"
+      ],
+      "access": "Tải được trên Hugging Face: nguyenlab/vimqa (không bị khoá)"
+    },
+    {
+      "id": "uit-viquad2",
+      "name": "UIT-ViQuAD 2.0",
+      "lang": "vi",
+      "tier": 2,
+      "role": "Kiểm tra bộ kiểm chứng và từ chối trả lời",
+      "size": "~36k câu, trong đó hơn 12k câu không có đáp án",
+      "fit": {
+        "multihop": "no",
+        "evidence": "partial",
+        "corpus": "yes",
+        "unanswerable": "yes",
+        "vi": "yes"
+      },
+      "why": "Khi đoạn văn không chứa đáp án, hệ thống có từ chối không? Đây là phép thử trực tiếp cho độ tin cậy.",
+      "caveats": [
+        "Chỉ một bước (single-hop), không đo suy luận nhiều bước.",
+        "Một bài EACL 2023 nhận xét các câu không có đáp án ở tập dev chưa đủ khó.",
+        "Chưa xác nhận nơi tải và giấy phép."
+      ],
+      "links": [
+        [
+          "VLSP 2021 ViMRC",
+          "https://arxiv.org/abs/2203.11400"
+        ],
+        [
+          "Phê bình câu không có đáp án",
+          "https://arxiv.org/pdf/2303.13355"
+        ],
+        [
+          "Hugging Face (bản của taidng)",
+          "https://huggingface.co/datasets/taidng/UIT-ViQuAD2.0"
+        ]
+      ],
+      "files": [
+        "data/viquad*.jsonl"
+      ],
+      "access": "Có bản trên Hugging Face: taidng/UIT-ViQuAD2.0 (thẻ dữ liệu không ghi giấy phép)"
+    },
+    {
+      "id": "vihermes",
+      "name": "ViHERMES",
+      "lang": "vi",
+      "tier": 3,
+      "role": "Khái quát sang miền văn bản quy định (y tế)",
+      "size": "Chưa xác nhận",
+      "fit": {
+        "multihop": "yes",
+        "evidence": "yes",
+        "corpus": "yes",
+        "unanswerable": "unknown",
+        "vi": "yes"
+      },
+      "why": "Multi-hop có bằng chứng và lập luận trên văn bản quy định dày, gần kiểu dùng thật hơn Wikipedia. Chỉ nhìn kết quả một lần ở cuối.",
+      "caveats": [
+        "Giấy phép CC BY-NC-SA 4.0 (phi thương mại).",
+        "Dữ liệu do LLM sinh ra theo quy trình tự động.",
+        "Chưa kiểm tra kích thước và cấu trúc chi tiết."
+      ],
+      "links": [
+        [
+          "Bài báo (arXiv 2026)",
+          "https://arxiv.org/abs/2602.07361"
+        ],
+        [
+          "GitHub",
+          "https://github.com/ura-hcmut/ViHERMES"
+        ],
+        [
+          "Hugging Face",
+          "https://huggingface.co/datasets/ura-hcmut/ViHERMES"
+        ]
+      ],
+      "files": [
+        "data/vihermes*.jsonl"
+      ],
+      "access": "Hugging Face: ura-hcmut/ViHERMES (cần đăng nhập và đồng ý điều khoản)"
+    },
+    {
+      "id": "vlqa",
+      "name": "VLQA",
+      "lang": "vi",
+      "tier": 4,
+      "role": "Tuỳ chọn, nếu sản phẩm là pháp lý",
+      "size": ">3.000 câu hỏi, kho 59.636 điều luật",
+      "fit": {
+        "multihop": "unknown",
+        "evidence": "yes",
+        "corpus": "yes",
+        "unanswerable": "unknown",
+        "vi": "yes"
+      },
+      "why": "Câu hỏi pháp lý thật của người dân, có trích dẫn điều luật; kho truy hồi lớn, sát thực tế.",
+      "caveats": [
+        "Chưa xác nhận có nhiều bước suy luận hay không."
+      ],
+      "links": [
+        [
+          "Bài báo (arXiv 2025)",
+          "https://arxiv.org/abs/2507.19995"
+        ]
+      ],
+      "files": [
+        "data/vlqa*.jsonl"
+      ],
+      "access": "Chưa xác nhận"
+    },
+    {
+      "id": "vlegal",
+      "name": "VLegal-Bench",
+      "lang": "vi",
+      "tier": 4,
+      "role": "Tuỳ chọn, nếu sản phẩm là pháp lý",
+      "size": "10.450 mẫu",
+      "fit": {
+        "multihop": "unknown",
+        "evidence": "unknown",
+        "corpus": "unknown",
+        "unanswerable": "unknown",
+        "vi": "yes"
+      },
+      "why": "Benchmark lập luận pháp lý, nhắm tới trợ lý pháp lý và hệ thống RAG.",
+      "caveats": [
+        "Chưa xác nhận cấu trúc dữ liệu có phù hợp đo bằng chứng từng bước."
+      ],
+      "links": [
+        [
+          "Bài báo (arXiv 2025)",
+          "https://arxiv.org/pdf/2512.14554v3"
+        ]
+      ],
+      "files": [
+        "data/vlegal*.jsonl"
+      ],
+      "access": "Chưa xác nhận"
+    },
+    {
+      "id": "retrieval-only",
+      "name": "TVPL, ViRE",
+      "lang": "vi",
+      "tier": 5,
+      "role": "Chỉ để chọn bộ truy hồi (không dùng đánh giá QA)",
+      "size": "Xem bài báo",
+      "fit": {
+        "multihop": "no",
+        "evidence": "partial",
+        "corpus": "yes",
+        "unanswerable": "no",
+        "vi": "yes"
+      },
+      "why": "Chỉ có nhãn truy hồi, không có đáp án để chấm. Có thể mượn để so BM25, dense và hybrid trước khi chạy QA.",
+      "caveats": [
+        "Không có câu trả lời, nên không dùng được cho đề tài này ngoài khâu truy hồi."
+      ],
+      "links": [
+        [
+          "TVPL (arXiv 2024)",
+          "https://arxiv.org/pdf/2412.00657"
+        ],
+        [
+          "ViRE (EACL 2026 Findings)",
+          "https://aclanthology.org/2026.findings-eacl.110v2.pdf"
+        ]
+      ],
+      "files": [],
+      "access": "Xem bài báo"
+    }
+  ]
+}

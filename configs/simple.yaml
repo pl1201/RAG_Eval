@@ -1,0 +1,23 @@
+# Cấu hình bản đơn giản (baseline đầu tiên)
+run_name: simple_v0
+data: data/hotpot_dev_50.jsonl
+corpus_scope: pool            # kho chung ~10*N đoạn (khó hơn distractor)
+model: Qwen/Qwen2.5-1.5B-Instruct
+top_k: 4                      # số đoạn lấy mỗi lần truy hồi
+max_hops: 3
+retries: 1                    # số lần thử lại khi bước không qua kiểm chứng
+final_use_unverified: false   # bằng chứng chưa qua kiểm chứng không được dùng để trả lời
+verify:
+  grounding: true             # câu trả lời phải xuất hiện trong câu bằng chứng được trích
+  nli: true                   # SLM tự kiểm tra entailment: P(Yes)
+  tau: 0.5                    # ngưỡng chấp nhận bước
+  final_check: true           # kiểm chứng câu trả lời cuối so với toàn bộ bằng chứng
+abstain_tau: 0.0              # >0 để bật từ chối trả lời khi conf < tau
+
+methods: [no_retrieval, single_rag, iter_rag, evi_rag]
+
+# Ablation: chạy bằng --methods evi_no_nli ...
+variants:
+  evi_no_nli:   {base: evi_rag, verify: {nli: false}}
+  evi_no_ground: {base: evi_rag, verify: {grounding: false}}
+  evi_no_retry: {base: evi_rag, retries: 0}

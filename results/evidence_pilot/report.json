@@ -1,0 +1,1545 @@
+{
+  "label_status": "provisional",
+  "threshold": 0.5,
+  "n_examples": 10,
+  "n_variants": 24,
+  "n_controls": 4,
+  "summary": {
+    "final": {
+      "false_accepts": 7,
+      "missing_total": 10,
+      "false_rejects": 2,
+      "supported_total": 14,
+      "control_rejects": 0,
+      "calls": 24,
+      "seconds": 2.3513803000007556
+    },
+    "stepwise": {
+      "false_accepts": 6,
+      "missing_total": 10,
+      "false_rejects": 3,
+      "supported_total": 14,
+      "control_rejects": 0,
+      "calls": 57,
+      "seconds": 5.696568600000774
+    }
+  },
+  "examples": [
+    {
+      "id": "01",
+      "title": "Đơn vị bảo trì máy in",
+      "question": "Đơn vị nào bảo trì máy in có mã M17?",
+      "candidate": "Trung tâm Sao Bắc.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "M17 thuộc dòng máy in Lam-200.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Trung tâm Sao Bắc nhận bảo trì dòng Lam-200.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Máy in M17 thuộc dòng Lam-200."
+        },
+        {
+          "id": "E2",
+          "text": "Trung tâm Sao Bắc nhận bảo trì dòng máy in Lam-200."
+        },
+        {
+          "id": "E3",
+          "text": "Máy in M17 được đặt ở phòng hành chính tầng hai."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.36300648180149747,
+              "accepted": false,
+              "calls": 1,
+              "seconds": 0.05249790000016219,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.36300648180149747,
+                  "accepted": false
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.4149299680568963,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.12469239999995807,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.4149299680568963,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.6002238434691822,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.31407868706185843,
+              "accepted": false,
+              "calls": 1,
+              "seconds": 0.06905759999995098,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.31407868706185843,
+                  "accepted": false
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.28778990362334406,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.15031790000011824,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.28778990362334406,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.6298014376513748,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9559868136373315,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.11241240000003927,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9559868136373315,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.7718652000987898,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.3653884999998809,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.7718652000987898,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9149111027328546,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Nơi sinh của đạo diễn",
+      "question": "Đạo diễn của phim Mùa Nước Sáng sinh ở đâu?",
+      "candidate": "Hải Phố.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Lê Thanh đạo diễn phim Mùa Nước Sáng.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Lê Thanh sinh ở Hải Phố.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Lê Thanh đạo diễn phim Mùa Nước Sáng."
+        },
+        {
+          "id": "E2",
+          "text": "Lê Thanh sinh ở Hải Phố."
+        },
+        {
+          "id": "E3",
+          "text": "Phim Mùa Nước Sáng được trình chiếu lần đầu ở Nam Uyển."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.47660500677922035,
+              "accepted": false,
+              "calls": 1,
+              "seconds": 0.09151800000017829,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.47660500677922035,
+                  "accepted": false
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.4073518651070938,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.14904410000008284,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.4649211968366109,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.4073518651070938,
+                  "accepted": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S1"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.2281801354130487,
+              "accepted": false,
+              "calls": 1,
+              "seconds": 0.07246379999992314,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.2281801354130487,
+                  "accepted": false
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.2043593135059902,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.1412403000001632,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.2043593135059902,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.33114431419157664,
+                  "accepted": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Thời hạn hỗ trợ",
+      "question": "Gói của tài khoản K08 được hỗ trợ trong bao nhiêu ngày kể từ lúc kích hoạt?",
+      "candidate": "30 ngày.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Tài khoản K08 dùng gói Mây.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Gói Mây được hỗ trợ 30 ngày kể từ lúc kích hoạt.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Tài khoản K08 đang dùng gói Mây."
+        },
+        {
+          "id": "E2",
+          "text": "Gói Mây có thời hạn hỗ trợ 30 ngày kể từ lúc kích hoạt."
+        },
+        {
+          "id": "E3",
+          "text": "Tài khoản K08 đã đặt email nhận thông báo."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.920798805400368,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.0883461000000807,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.920798805400368,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.8539253035633497,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.2854432000001452,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.8539253035633497,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.941659324209837,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9458069440859604,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.15628079999987676,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9458069440859604,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.7853266202493613,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.1839006000000154,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.7853266202493613,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9518672808547738,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Điểm nhận kiện hàng",
+      "question": "Người nhận cần đến điểm nào để lấy kiện D42?",
+      "candidate": "Quầy Sao Mai.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Kiện D42 có mã nhận TT8.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Mã TT8 được cấp cho Quầy Sao Mai.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Kiện D42 có mã nhận TT8."
+        },
+        {
+          "id": "E2",
+          "text": "Mã TT8 được cấp cho Quầy Sao Mai."
+        },
+        {
+          "id": "E3",
+          "text": "Quầy Sao Mai mở cửa từ 8 giờ đến 17 giờ."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.8244836336943658,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.07732960000021194,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.8244836336943658,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.7520357781375561,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.15090859999986606,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.7520357781375561,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.880812067921993,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.7280052044980018,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.0819051999999374,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.7280052044980018,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.695986220171164,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.2216319999999996,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.695986220171164,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.7606780963806026,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9850445441998315,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.150229999999965,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9850445441998315,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.9230482223280106,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.21600139999986823,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9230482223280106,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9674146730862374,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "So sánh giờ khởi hành",
+      "question": "Vào thứ Hai, chuyến Sen hay chuyến Trúc rời bến sớm hơn?",
+      "candidate": "Chuyến Sen.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Chuyến Sen rời bến lúc 07:20 vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Chuyến Trúc rời bến lúc 08:05 vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Chuyến Sen rời bến sớm hơn chuyến Trúc vào thứ Hai.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Thứ Hai, chuyến Sen rời bến lúc 07:20."
+        },
+        {
+          "id": "E2",
+          "text": "Thứ Hai, chuyến Trúc rời bến lúc 08:05."
+        },
+        {
+          "id": "E3",
+          "text": "Chủ nhật, chuyến Trúc rời bến lúc 08:05."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2",
+            "S3"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.8670520909934147,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.10247950000007222,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.8670520909934147,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.4649308255304892,
+              "accepted": false,
+              "calls": 3,
+              "seconds": 0.2883595000000696,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.7248908920496342,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.4649308255304892,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.8947985995015303,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.8418460147916171,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.12169730000005075,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.8418460147916171,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.5351300530835142,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.4420926000000236,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.7122539329129243,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.5351300530835142,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.8856421352625439,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Phiên bản chính sách áp dụng",
+      "question": "Khi đơn X12 được đặt, phiên bản chính sách nào có hiệu lực?",
+      "candidate": "P2.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Đơn X12 được đặt ngày 12/07/2025.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Chính sách P2 có hiệu lực đối với đơn đặt ngày 12/07/2025.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Đơn X12 được đặt ngày 12/07/2025."
+        },
+        {
+          "id": "E2",
+          "text": "Chính sách P2 áp dụng cho đơn đặt từ ngày 01/07/2025 đến hết ngày 31/07/2025."
+        },
+        {
+          "id": "E3",
+          "text": "Chính sách P3 áp dụng cho đơn đặt từ ngày 01/08/2025 đến hết ngày 31/08/2025."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.5737057619581672,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.11809840000000804,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.5737057619581672,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.297491110825765,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.21441130000016528,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.297491110825765,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.6619475041669839,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S1"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.3416092884544841,
+              "accepted": false,
+              "calls": 1,
+              "seconds": 0.11039249999998901,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.3416092884544841,
+                  "accepted": false
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.15204525480876807,
+              "accepted": false,
+              "calls": 2,
+              "seconds": 0.28562570000008236,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.15204525480876807,
+                  "accepted": false
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.5813323707776481,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Kiểm hai điều kiện đổi hàng",
+      "question": "Theo quy tắc được cung cấp, đơn M31 có đủ điều kiện đổi do shop giao sai màu không?",
+      "candidate": "Có.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Quy tắc áp dụng cho M31 yêu cầu shop xác nhận giao sai màu và khách báo trong vòng 3 ngày kể từ lúc nhận.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Shop đã xác nhận giao sai màu cho đơn M31.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Khách báo về M31 trong vòng 3 ngày kể từ lúc nhận.",
+          "expected_evidence_ids": [
+            "E3"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Quy tắc áp dụng cho M31 cho phép đổi khi shop xác nhận giao sai màu và khách báo trong vòng 3 ngày kể từ lúc nhận."
+        },
+        {
+          "id": "E2",
+          "text": "Shop đã xác nhận giao sai màu cho đơn M31."
+        },
+        {
+          "id": "E3",
+          "text": "Khách báo về đơn M31 sau 2 ngày kể từ lúc nhận."
+        },
+        {
+          "id": "E4",
+          "text": "Đơn M31 có hai sản phẩm."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S3"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.942516368865761,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.14693540000007488,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.942516368865761,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.8222117708354694,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.3562333999998373,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9504174020940982,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9184917965985463,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.8222117708354694,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.8105082079935969,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.11326310000004014,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.8105082079935969,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.5775321819845792,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.33408159999999043,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.8918240319719055,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.7746096652111175,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.5775321819845792,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Người phụ trách tuyến kho",
+      "question": "Ai phụ trách tuyến phục vụ kho đang giữ thiết bị S19?",
+      "candidate": "Minh Thu.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Thiết bị S19 đang được giữ tại kho Bến Gió.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Tuyến R6 phục vụ kho Bến Gió.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Minh Thu phụ trách tuyến R6.",
+          "expected_evidence_ids": [
+            "E3"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Thiết bị S19 đang được giữ tại kho Bến Gió."
+        },
+        {
+          "id": "E2",
+          "text": "Kho Bến Gió thuộc phạm vi phục vụ của tuyến R6."
+        },
+        {
+          "id": "E3",
+          "text": "Minh Thu phụ trách tuyến R6."
+        },
+        {
+          "id": "E4",
+          "text": "Kho Bến Gió có hai cổng xuất hàng."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.8199134333054194,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.1141466000001401,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.8199134333054194,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.8933240110366294,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.2953041000000667,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9787153503168473,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9679045141314846,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.8933240110366294,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.7663122867319713,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.07185069999991356,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.7663122867319713,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.7718633423494425,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.20979400000010173,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9790376777382347,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9099171752267394,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.7718633423494425,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9883136654532495,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.07229480000000876,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9883136654532495,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.9808783130003497,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.23885949999998957,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.995018237683037,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9881325042851653,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.9808783130003497,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Khoảng cách giữa hai lần ghi nhận",
+      "question": "Bao nhiêu phút trôi qua từ lúc ticket T8 mở đến lúc được ghi nhận lần đầu?",
+      "candidate": "25 phút.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Ticket T8 được mở lúc 09:10 ngày 15/04/2025.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Ticket T8 được ghi nhận lần đầu lúc 09:35 ngày 15/04/2025.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "id": "S3",
+          "claim": "Từ lúc ticket T8 mở đến lần ghi nhận đầu tiên đã trôi qua 25 phút.",
+          "expected_evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Ticket T8 được mở lúc 09:10 ngày 15/04/2025."
+        },
+        {
+          "id": "E2",
+          "text": "Ticket T8 được ghi nhận lần đầu lúc 09:35 cùng ngày."
+        },
+        {
+          "id": "E3",
+          "text": "Ticket U8 được ghi nhận lần đầu lúc 09:35 cùng ngày."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2",
+            "S3"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.9748235794210383,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.09674780000000283,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9748235794210383,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.805648596049505,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.2799109000000044,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9219290755929204,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.805648596049505,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.9525778201434216,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9802830991583854,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.10158339999998134,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9802830991583854,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.8774888735492503,
+              "accepted": true,
+              "calls": 3,
+              "seconds": 0.30131970000002184,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.9579163427761879,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.8774888735492503,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S3",
+                  "score": 0.9719950709343749,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Nhóm nhận báo cáo sự cố",
+      "question": "Nhóm nào nhận báo cáo sự cố từ trạm cảm biến V4?",
+      "candidate": "Nhóm Giám sát.",
+      "steps": [
+        {
+          "id": "S1",
+          "claim": "Trạm V4 thuộc cụm Đồi Lam.",
+          "expected_evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "id": "S2",
+          "claim": "Nhóm Giám sát được chỉ định nhận báo cáo sự cố của cụm Đồi Lam.",
+          "expected_evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Trạm cảm biến V4 thuộc cụm Đồi Lam."
+        },
+        {
+          "id": "E2",
+          "text": "Nhóm Giám sát được chỉ định nhận báo cáo sự cố của cụm Đồi Lam."
+        },
+        {
+          "id": "E3",
+          "text": "Nhóm Giám sát từng đến cụm Đồi Lam để kiểm kê thiết bị."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.7090460999309333,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.07700980000004165,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.7090460999309333,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.539014623043984,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.16013820000011947,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.539014623043984,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.8333406049667155,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "expected_supported": false,
+          "expected_missing_step_ids": [
+            "S2"
+          ],
+          "verdicts": {
+            "final": {
+              "score": 0.6261636013487915,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.08036060000017642,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.6261636013487915,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.5000355398235269,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.16158910000012838,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.5000355398235269,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.7280038364509382,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "expected_supported": true,
+          "expected_missing_step_ids": [],
+          "verdicts": {
+            "final": {
+              "score": 0.9559862008238461,
+              "accepted": true,
+              "calls": 1,
+              "seconds": 0.07247899999993024,
+              "checks": [
+                {
+                  "step_id": null,
+                  "score": 0.9559862008238461,
+                  "accepted": true
+                }
+              ]
+            },
+            "stepwise": {
+              "score": 0.622492022612466,
+              "accepted": true,
+              "calls": 2,
+              "seconds": 0.14028000000007523,
+              "checks": [
+                {
+                  "step_id": "S1",
+                  "score": 0.622492022612466,
+                  "accepted": true
+                },
+                {
+                  "step_id": "S2",
+                  "score": 0.9407967203758693,
+                  "accepted": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "dataset_sha256": "4e71bed0f6d2030e79c39d07ce841b010f03a0728abc3c5f9e7ebe824563fbef",
+  "finished_at": "2026-11-27T03:40:41.595058+00:00"
+}

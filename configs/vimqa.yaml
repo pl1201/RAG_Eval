@@ -1,0 +1,23 @@
+# Cấu hình tiếng Việt: VIMQA (Wikipedia tiếng Việt, định dạng HotpotQA)
+run_name: vimqa_v0
+language: vi                  # tách từ, chuẩn hoá đáp án (đúng/không), nhận diện câu có/không, prompt
+data: data/vimqa_dev_100.jsonl
+corpus_scope: pool
+model: Qwen/Qwen2.5-1.5B-Instruct   # cỡ nhỏ yếu ở tiếng Việt: so với Qwen2.5-3B-Instruct (xem README)
+top_k: 4
+max_hops: 3
+retries: 1
+final_use_unverified: false
+verify:
+  grounding: true
+  nli: true
+  tau: 0.5
+  final_check: true
+abstain_tau: 0.0
+
+methods: [no_retrieval, single_rag, iter_rag, evi_rag]
+
+variants:
+  evi_no_nli:   {base: evi_rag, verify: {nli: false}}
+  evi_no_ground: {base: evi_rag, verify: {grounding: false}}
+  evi_no_retry: {base: evi_rag, retries: 0}

@@ -1,0 +1,11 @@
+# torch: cài bản CUDA riêng (xem README / scripts\setup_venv.ps1), không để pip tự chọn bản CPU
+transformers>=4.45
+accelerate
+datasets
+rank_bm25
+numpy
+scikit-learn
+pyyaml
+pytest
+fastapi
+uvicorn
